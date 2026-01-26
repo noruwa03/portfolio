@@ -18,6 +18,24 @@ interface CompanyExperience {
 
 export const jobExp: CompanyExperience[] = [
   {
+    name: "Aortem",
+    color: "bg-yellow-500",
+    roles: [
+      {
+        title: "Frontend Developer",
+        start: "September 2025",
+        end: "January 2025",
+        duration: "4 month",
+        location: "Remote, New York USA",
+        type: "Full-Time",
+        statusColor: "border-yellow-500",
+        description:
+          "Worked with Twig and Craft CMS to build dynamic, content-driven websites and web applications • Developed and maintained the Aortem IntelliToggle SaaS platform, including an internal OpenFeature feature-flag provider (IntelliToggle Provider) • Contributed to multiple client websites and web apps with a focus on performance and scalability • Authored technical articles and updated documentation on using Aortem SDKs to support developer adoption.",
+        technologies: ["Nuxt.js", "Typescript", "Tailwindcss", "Twig", "Craft CMS", "Flutter", "Firebase", "Dart"],
+      },
+    ],
+  },
+  {
     name: "Clapmi",
     color: "bg-blue-500",
     roles: [
