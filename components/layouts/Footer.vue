@@ -3,7 +3,7 @@ import ThemeSwitcher from "../theme/ThemeSwitcher.vue";
 import Handshake from "../assets/icons/handshake.svg";
 
 const resumeLink =
-  "https://drive.google.com/file/d/1QZo9y-NzPKV9nfs5nH0Tnq2Vyp_35_GB/view?usp=sharing";
+  "https://drive.google.com/file/d/1h21jczxGyzjxNJGq1kylFZ7I_6sqLaLN/view?usp=drive_link";
 </script>
 
 <template>

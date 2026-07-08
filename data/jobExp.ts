@@ -18,6 +18,32 @@ interface CompanyExperience {
 
 export const jobExp: CompanyExperience[] = [
   {
+    name: "Maildeno",
+    color: "bg-[#5c996c]",
+    roles: [
+      {
+        title: "Solo Technical Founder & Full-Stack Engineer",
+        start: "January 2026",
+        end: "",
+        duration: "Present",
+        location: "Nigeria, Remote",
+        type: "Full-Time",
+        statusColor: "border-[#42389e24]",
+        description:
+          "Architected and engineered a headless, ESP-agnostic email template builder from scratch, decoupling template design from delivery networks to eliminate vendor lock-in for developer teams • Migrated the core server-side rendering engine to a client-side Rust-compiled WebAssembly (WASM) SDK, reducing server round-trip latency to zero and guaranteeing absolute data privacy by keeping compilation entirely local • Engineered a high-performance visual drag-and-drop editor and logic debugger, implementing complex data features such as dynamic visibility rules, custom merge tags, and target output testing • Designed and deployed an end-to-end observability stack using Grafana, Prometheus, and Loki to monitor VPS infrastructure, log retention, and system performance metrics • Designed clean, optimized target output generation supporting pixel-perfect exports directly to production-ready HTML, MJML, and React Email components.",
+        technologies: [
+          "Nuxt.js",
+          "Typescript",
+          "Tailwindcss",
+          "FastAPI",
+          "Rust",
+          "PostgreSQL",
+          "Antorra",
+        ],
+      },
+    ],
+  },
+  {
     name: "Aortem",
     color: "bg-yellow-500",
     roles: [
