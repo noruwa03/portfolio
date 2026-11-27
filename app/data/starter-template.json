@@ -588,8 +588,8 @@
                         "rules": [
                           {
                             "tag": "plan",
-                            "operator": "!=",
-                            "value": "free"
+                            "operator": "==",
+                            "value": "premium"
                           }
                         ]
                       },
