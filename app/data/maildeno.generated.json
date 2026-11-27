@@ -1,0 +1,534 @@
+{
+  "packages": {
+    "editor": {
+      "name": "@maildeno/editor",
+      "version": "0.4.25",
+      "license": "MIT",
+      "dependencies": 0
+    },
+    "renderer": {
+      "name": "@maildeno/renderer",
+      "version": "0.4.3",
+      "license": "MIT",
+      "dependencies": 0
+    }
+  },
+  "budgets": [
+    {
+      "name": "Node bundle (index.mjs)",
+      "file": "index.mjs",
+      "bytes": 9785,
+      "limitBytes": 10240,
+      "limit": "10 KB"
+    },
+    {
+      "name": "Wasm engine, loose file (engine.wasm)",
+      "file": "engine.wasm",
+      "bytes": 287981,
+      "limitBytes": 307200,
+      "limit": "300 KB"
+    },
+    {
+      "name": "Edge/browser bundle (index.edge.mjs, wasm inlined as base64)",
+      "file": "index.edge.mjs",
+      "bytes": 385731,
+      "limitBytes": 409600,
+      "limit": "400 KB"
+    },
+    {
+      "name": "Core bundle (core.mjs, bring-your-own-instance, no wasm)",
+      "file": "core.mjs",
+      "bytes": 495,
+      "limitBytes": 5120,
+      "limit": "5 KB"
+    }
+  ],
+  "espMatrix": [
+    {
+      "id": "handlebars",
+      "label": "Handlebars (Generic)",
+      "group": "handlebars",
+      "ops": {
+        "eq": "native",
+        "neq": "helper",
+        "contains": "helper",
+        "not_contains": "helper",
+        "starts_with": "helper",
+        "ends_with": "helper",
+        "in": "helper",
+        "not_in": "helper",
+        "numeric": "helper",
+        "is_empty": "helper",
+        "date": "helper"
+      }
+    },
+    {
+      "id": "sendgrid",
+      "label": "SendGrid",
+      "group": "handlebars",
+      "ops": {
+        "eq": "native",
+        "neq": "none",
+        "contains": "none",
+        "not_contains": "none",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "none",
+        "not_in": "none",
+        "numeric": "none",
+        "is_empty": "none",
+        "date": "none"
+      }
+    },
+    {
+      "id": "iterable",
+      "label": "Iterable",
+      "group": "handlebars",
+      "ops": {
+        "eq": "native",
+        "neq": "helper",
+        "contains": "helper",
+        "not_contains": "helper",
+        "starts_with": "helper",
+        "ends_with": "helper",
+        "in": "helper",
+        "not_in": "helper",
+        "numeric": "helper",
+        "is_empty": "helper",
+        "date": "helper"
+      }
+    },
+    {
+      "id": "liquid",
+      "label": "Liquid (Generic)",
+      "group": "liquid",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "native"
+      }
+    },
+    {
+      "id": "klaviyo",
+      "label": "Klaviyo",
+      "group": "liquid",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "native"
+      }
+    },
+    {
+      "id": "braze",
+      "label": "Braze",
+      "group": "liquid",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "native"
+      }
+    },
+    {
+      "id": "hubspot",
+      "label": "HubSpot",
+      "group": "liquid",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "native"
+      }
+    },
+    {
+      "id": "sfmc",
+      "label": "Salesforce Marketing Cloud",
+      "group": "ampscript",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "native",
+        "ends_with": "native",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "native"
+      }
+    },
+    {
+      "id": "activecampaign",
+      "label": "ActiveCampaign",
+      "group": "custom",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "native",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "fallback"
+      }
+    },
+    {
+      "id": "marketo",
+      "label": "Marketo",
+      "group": "custom",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "native",
+        "not_contains": "native",
+        "starts_with": "native",
+        "ends_with": "native",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "native",
+        "date": "native"
+      }
+    },
+    {
+      "id": "mailchimp",
+      "label": "Mailchimp",
+      "group": "custom",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "fallback",
+        "not_contains": "fallback",
+        "starts_with": "fallback",
+        "ends_with": "fallback",
+        "in": "fallback",
+        "not_in": "fallback",
+        "numeric": "native",
+        "is_empty": "fallback",
+        "date": "fallback"
+      }
+    },
+    {
+      "id": "pardot",
+      "label": "Pardot / MCAE",
+      "group": "custom",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "none",
+        "not_contains": "none",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "none",
+        "not_in": "none",
+        "numeric": "none",
+        "is_empty": "none",
+        "date": "none"
+      }
+    },
+    {
+      "id": "campaign_monitor",
+      "label": "Campaign Monitor",
+      "group": "custom",
+      "ops": {
+        "eq": "native",
+        "neq": "native",
+        "contains": "none",
+        "not_contains": "none",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "none",
+        "not_in": "none",
+        "numeric": "none",
+        "is_empty": "none",
+        "date": "none"
+      }
+    },
+    {
+      "id": "mso",
+      "label": "Outlook (MSO)",
+      "group": "mso",
+      "ops": {
+        "eq": "native",
+        "neq": "none",
+        "contains": "none",
+        "not_contains": "none",
+        "starts_with": "none",
+        "ends_with": "none",
+        "in": "none",
+        "not_in": "none",
+        "numeric": "none",
+        "is_empty": "none",
+        "date": "none"
+      }
+    }
+  ],
+  "a11yRules": [
+    {
+      "id": "IMG_ALT_MISSING",
+      "name": "Image missing alt text",
+      "severity": "critical",
+      "criterion": "1.1.1",
+      "level": "A",
+      "info": "WCAG 1.1.1 (Level A). Screen readers announce the file name when alt is absent, which is meaningless to recipients using assistive tech."
+    },
+    {
+      "id": "IMG_ALT_DECORATIVE",
+      "name": "Decorative image should use empty alt",
+      "severity": "serious",
+      "criterion": "1.1.1",
+      "level": null,
+      "info": "WCAG 1.1.1. Purely decorative images should have alt=\"\" so screen readers skip them rather than announce a filename."
+    },
+    {
+      "id": "IMG_ALT_REDUNDANT",
+      "name": "Alt text starts with redundant phrasing",
+      "severity": "serious",
+      "criterion": null,
+      "level": null,
+      "info": "Phrases like \"image of\" or \"picture of\" are added by the screen reader automatically — including them causes duplicated announcements."
+    },
+    {
+      "id": "LINK_EMPTY",
+      "name": "Link has no accessible text",
+      "severity": "critical",
+      "criterion": "2.4.4",
+      "level": "A",
+      "info": "WCAG 2.4.4 (Level A). A link with no readable label is announced as \"link\" with no destination, leaving AT users unable to act on it."
+    },
+    {
+      "id": "LINK_VAGUE",
+      "name": "Link text is not descriptive",
+      "severity": "serious",
+      "criterion": "2.4.4",
+      "level": null,
+      "info": "WCAG 2.4.4. Phrases like \"click here\" or \"read more\" lose meaning when read out of context — screen readers often list links separately."
+    },
+    {
+      "id": "LINK_NO_HREF",
+      "name": "Link is missing a destination URL",
+      "severity": "critical",
+      "criterion": "2.4.4",
+      "level": null,
+      "info": "WCAG 2.4.4. A link without href is not focusable or actionable for keyboard / AT users."
+    },
+    {
+      "id": "LINK_DUPLICATE_TEXT_DIFFERENT_URL",
+      "name": "Same link text points to different URLs",
+      "severity": "serious",
+      "criterion": "2.4.4",
+      "level": null,
+      "info": "WCAG 2.4.4. Repeated link text should identify the destination. When the same link text (ignoring case and trailing punctuation) points to different URLs, screen reader users navigating a link list may not be able to distinguish the destinations."
+    },
+    {
+      "id": "BUTTON_EMPTY",
+      "name": "Button has no accessible label",
+      "severity": "critical",
+      "criterion": "4.1.2",
+      "level": "A",
+      "info": "WCAG 4.1.2 (Level A). Interactive elements must expose a name to assistive technology."
+    },
+    {
+      "id": "BUTTON_ICON_NO_ALT",
+      "name": "Icon missing alt text",
+      "severity": "serious",
+      "criterion": "1.1.1",
+      "level": null,
+      "info": "WCAG 1.1.1. When a clickable element's icon adds meaning, its alt becomes part of the element's accessible name. Leave alt empty only if the icon is purely decorative."
+    },
+    {
+      "id": "CONTRAST_FAIL_NORMAL",
+      "name": "Text contrast below 4.5:1",
+      "severity": "critical",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "info": "WCAG 1.4.3 (Level AA). Normal text needs at least 4.5:1 contrast against its background to be readable for users with low vision."
+    },
+    {
+      "id": "CONTRAST_FAIL_LARGE",
+      "name": "Large text contrast below 3:1",
+      "severity": "critical",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "info": "WCAG 1.4.3 (Level AA). Large text (≥18pt or ≥14pt bold) needs at least 3:1 contrast."
+    },
+    {
+      "id": "HEADING_HIERARCHY",
+      "name": "Heading levels skip a step",
+      "severity": "serious",
+      "criterion": "1.3.1",
+      "level": "A",
+      "info": "WCAG 1.3.1 (Level A). Skipping from H1 to H3 confuses screen reader users who navigate by heading level."
+    },
+    {
+      "id": "HEADING_MISSING",
+      "name": "No heading present",
+      "severity": "serious",
+      "criterion": "2.4.6",
+      "level": null,
+      "info": "WCAG 2.4.6. Long content benefits from at least one heading so AT users can orient themselves and skim."
+    },
+    {
+      "id": "FONT_TOO_SMALL",
+      "name": "Font size below 12px",
+      "severity": "serious",
+      "criterion": null,
+      "level": null,
+      "info": "Below 12px, body copy becomes hard to read for users with low vision and may force pinch-zoom on mobile."
+    },
+    {
+      "id": "SOCIAL_ICON_NO_LABEL",
+      "name": "Social icon missing accessible name",
+      "severity": "serious",
+      "criterion": "4.1.2",
+      "level": null,
+      "info": "WCAG 4.1.2. Each social link must announce its platform — alt text or aria-label, not just an icon."
+    },
+    {
+      "id": "LANG_MISSING",
+      "name": "Email language not specified",
+      "severity": "critical",
+      "criterion": "3.1.1",
+      "level": "A",
+      "info": "WCAG 3.1.1 (Level A). Without lang, screen readers may pronounce content using the wrong voice."
+    },
+    {
+      "id": "LINK_MALFORMED",
+      "name": "Link URL is malformed",
+      "severity": "critical",
+      "criterion": "2.4.4",
+      "level": null,
+      "info": "WCAG 2.4.4. URLs without a scheme like `https://` (e.g. `app.com`) are rendered inconsistently across email clients — some treat them as plain text, breaking the link entirely."
+    },
+    {
+      "id": "LINK_INSECURE_HTTP",
+      "name": "Link uses insecure HTTP",
+      "severity": "serious",
+      "criterion": null,
+      "level": null,
+      "info": "Modern email clients flag or block `http://` links. Use `https://` so the link works reliably and recipients aren't warned about insecure destinations."
+    },
+    {
+      "id": "LINK_DANGEROUS_SCHEME",
+      "name": "Link uses a blocked URL scheme",
+      "severity": "critical",
+      "criterion": null,
+      "level": null,
+      "info": "Schemes like `javascript:`, `data:`, `vbscript:`, and `file:` are stripped by every major email client. The link will be inert when delivered."
+    },
+    {
+      "id": "LINK_MERGETAG_UNGUARDED",
+      "name": "Link URL contains a merge tag without a fallback",
+      "severity": "serious",
+      "criterion": "2.4.4",
+      "level": null,
+      "info": "WCAG 2.4.4. If the tag resolves to empty for a recipient, the URL becomes broken (e.g. `https://example.com/?id=`). Add a pipe-default such as `{{ user_id|'guest' }}`."
+    },
+    {
+      "id": "IMG_SRC_MISSING",
+      "name": "Image source URL is missing",
+      "severity": "critical",
+      "criterion": null,
+      "level": null,
+      "info": "Without a src, the image cannot load and recipients only see the alt text — or nothing if alt is also empty."
+    },
+    {
+      "id": "IMG_SRC_MALFORMED",
+      "name": "Image source URL is malformed",
+      "severity": "critical",
+      "criterion": null,
+      "level": null,
+      "info": "Image src must be an absolute URL with a scheme (http:// or https://). Relative paths and bare hostnames don't load in email clients."
+    },
+    {
+      "id": "IMG_SRC_INSECURE",
+      "name": "Image source uses insecure HTTP",
+      "severity": "critical",
+      "criterion": null,
+      "level": null,
+      "info": "Most modern email clients (Gmail, Apple Mail, Outlook 365) refuse to load http:// images by default — recipients will see a broken-image placeholder. Switch to https://."
+    },
+    {
+      "id": "IMG_SRC_DATAURI",
+      "name": "Image source uses a data: URI",
+      "severity": "critical",
+      "criterion": null,
+      "level": null,
+      "info": "Most email clients strip or refuse data: URIs to prevent phishing. Host the image on an HTTPS URL instead."
+    },
+    {
+      "id": "IMG_SRC_MERGETAG_UNGUARDED",
+      "name": "Image source contains a merge tag without a fallback",
+      "severity": "serious",
+      "criterion": null,
+      "level": null,
+      "info": "If the tag resolves to empty for a recipient, the image won't load. Add a pipe-default like `{{ avatar_url|'https://example.com/default-avatar.png' }}`."
+    },
+    {
+      "id": "PREHEADER_MISSING",
+      "name": "Preheader text not set",
+      "severity": "serious",
+      "criterion": null,
+      "level": null,
+      "info": "Preheader text is the first content screen readers and inbox previews announce after the subject line. Without one, recipients see whatever raw content the email starts with — usually a 'View in browser' link or a CTA, which is unhelpful for both AT users and open rates."
+    },
+    {
+      "id": "MERGETAG_IN_ALT",
+      "name": "Image alt depends on a merge tag without a fallback",
+      "severity": "serious",
+      "criterion": "1.1.1",
+      "level": null,
+      "info": "WCAG 1.1.1. If the recipient has no value for the tag, the alt becomes empty and screen readers will skip the image silently. Use a pipe-default like {{ name|'Profile photo' }} to guarantee a description."
+    },
+    {
+      "id": "MERGETAG_LINK_LABEL",
+      "name": "Link text is only a merge tag without a fallback",
+      "severity": "critical",
+      "criterion": "2.4.4",
+      "level": null,
+      "info": "WCAG 2.4.4. If the tag resolves to empty for some recipients, the link will have no readable label at all. Add surrounding text or a pipe-default such as {{ cta|'View offer' }}."
+    },
+    {
+      "id": "MERGETAG_RESOLVES_EMPTY",
+      "name": "Merge tag resolves to empty in preview",
+      "severity": "serious",
+      "criterion": null,
+      "level": null,
+      "info": "With preview active, this tag's value is empty — meaning some recipients will see nothing where this content should appear. Set a preview value or add a pipe-default to the tag."
+    }
+  ]
+}

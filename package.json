@@ -1,23 +1,41 @@
 {
-  "name": "noruwa",
+  "name": "noruwa-portfolio",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Portfolio of Noruwa Obaseki — product engineer, founder of Maildeno.",
   "scripts": {
-    "build": "nuxt build",
     "dev": "nuxt dev",
+    "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "predev": "node scripts/sync-maildeno-data.mjs",
+    "prebuild": "node scripts/sync-maildeno-data.mjs",
+    "pregenerate": "node scripts/sync-maildeno-data.mjs",
+    "sync:maildeno": "node scripts/sync-maildeno-data.mjs",
+    "sdk:check": "node scripts/sdk.mjs check",
+    "sdk:update": "node scripts/sdk.mjs update",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@nuxt/image": "^2.0.0",
-    "@pinia/nuxt": "^0.11.3",
-    "@tailwindcss/vite": "^4.3.2",
-    "gsap": "^3.15.0",
-    "nuxt": "^4.4.8",
-    "pinia": "^3.0.4",
-    "tailwindcss": "^4.3.2",
-    "vue": "^3.5.39",
-    "vue-router": "^5.1.0"
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@maildeno/editor": "^0.4.25",
+    "@maildeno/renderer": "^0.4.3",
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   }
 }

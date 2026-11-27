@@ -1,0 +1,717 @@
+{
+  "template_id": "harmattan_order_shipped",
+  "template_name": "Harmattan Order Shipped",
+  "canvas": {
+    "language": "en-US",
+    "preheaderText": "Your beans are on the move. Landing soon.",
+    "bodyBackgroundColor": "#ede3d3",
+    "backgroundColor": "transparent",
+    "width": 590,
+    "mobileBreakpoint": 600
+  },
+  "rows": [
+    {
+      "id": "5bf92f8234c33a71",
+      "type": "row",
+      "name": "header",
+      "padding": {
+        "top": 20,
+        "right": 10,
+        "bottom": 6,
+        "left": 10
+      },
+      "gap": 12,
+      "mobileStack": true,
+      "backgroundColor": "transparent",
+      "columns": [
+        {
+          "id": "80572407886712ed",
+          "width": 100,
+          "verticalAlign": "top",
+          "backgroundColor": "transparent",
+          "children": [
+            {
+              "id": "951e327e126c2e0b",
+              "type": "component",
+              "componentType": "paragraph",
+              "props": {
+                "content": "HARMATTAN COFFEE CO.",
+                "fontSize": 20,
+                "lineHeight": 1.4,
+                "color": "#16110d",
+                "fontWeight": "400",
+                "fontFamily": "DM Serif Display",
+                "fontStyle": "normal",
+                "letterSpacing": 2.5,
+                "backgroundColor": "transparent",
+                "textTransform": "none",
+                "textDecoration": "none",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f9eccc3142077076",
+      "type": "row",
+      "name": "shipment",
+      "padding": {
+        "top": 10,
+        "right": 10,
+        "bottom": 10,
+        "left": 10
+      },
+      "gap": 12,
+      "mobileStack": true,
+      "backgroundColor": "transparent",
+      "columns": [
+        {
+          "id": "1954228c568cbea2",
+          "width": 100,
+          "verticalAlign": "top",
+          "backgroundColor": "transparent",
+          "children": [
+            {
+              "id": "e2cfed38ce9c971e",
+              "type": "row",
+              "name": "card",
+              "padding": {
+                "top": 32,
+                "right": 36,
+                "bottom": 34,
+                "left": 36
+              },
+              "border": {
+                "width": 1,
+                "style": "solid",
+                "color": "#e6d8c2",
+                "radius": 24
+              },
+              "gap": 0,
+              "mobileStack": false,
+              "mobile": {
+                "padding": {
+                  "top": 26,
+                  "left": 18,
+                  "right": 18,
+                  "bottom": 26
+                }
+              },
+              "backgroundColor": "#fffaf2",
+              "columns": [
+                {
+                  "id": "4e8f77aca9a547e2",
+                  "width": 100,
+                  "verticalAlign": "top",
+                  "backgroundColor": "transparent",
+                  "children": [
+                    {
+                      "id": "9e4e1acc5613bf90",
+                      "type": "component",
+                      "componentType": "paragraph",
+                      "props": {
+                        "content": "ORDER #<span name=\"order_number\" default=\"\" data-merge=\"order_number\" data-merge-default=\"\" contenteditable=\"false\">{{ order_number }}</span> · ON THE MOVE",
+                        "fontSize": 11,
+                        "lineHeight": 1.5,
+                        "color": "#b3261e",
+                        "fontWeight": "700",
+                        "fontFamily": "Albert Sans",
+                        "fontStyle": "normal",
+                        "letterSpacing": 1.4,
+                        "backgroundColor": "transparent",
+                        "textTransform": "none",
+                        "textDecoration": "none",
+                        "align": "left"
+                      }
+                    },
+                    {
+                      "id": "d32635f5e57a741e",
+                      "type": "component",
+                      "componentType": "spacer",
+                      "props": {
+                        "height": 12,
+                        "backgroundColor": "transparent"
+                      }
+                    },
+                    {
+                      "id": "56856724ffdb7d94",
+                      "type": "component",
+                      "componentType": "heading",
+                      "props": {
+                        "content": "Your beans are <span style=\"font-style:italic;color:#b3261e;\">on the move.</span>",
+                        "level": "h1",
+                        "fontSize": 42,
+                        "lineHeight": 1.12,
+                        "color": "#16110d",
+                        "fontWeight": "400",
+                        "fontFamily": "DM Serif Display",
+                        "backgroundColor": "transparent",
+                        "textTransform": "none",
+                        "textDecoration": "none",
+                        "align": "left",
+                        "mobile": {
+                          "fontSize": 34
+                        }
+                      }
+                    },
+                    {
+                      "id": "0438dba445ee9465",
+                      "type": "component",
+                      "componentType": "spacer",
+                      "props": {
+                        "height": 12,
+                        "backgroundColor": "transparent"
+                      }
+                    },
+                    {
+                      "id": "e61cf7f2ba3927a6",
+                      "type": "component",
+                      "componentType": "paragraph",
+                      "props": {
+                        "content": "Hi <span name=\"first_name\" default=\"\" data-merge=\"first_name\" data-merge-default=\"\" contenteditable=\"false\">{{ first_name }}</span>, we roasted your beans on <span name=\"roast_date\" default=\"\" data-merge=\"roast_date\" data-merge-default=\"\" contenteditable=\"false\">{{ roast_date }}</span>, sealed them with a one-way valve, and handed them to the courier this morning.",
+                        "fontSize": 15,
+                        "lineHeight": 1.6,
+                        "color": "#5f4d3e",
+                        "fontWeight": "normal",
+                        "fontFamily": "Albert Sans",
+                        "fontStyle": "normal",
+                        "backgroundColor": "transparent",
+                        "textTransform": "none",
+                        "textDecoration": "none",
+                        "align": "left"
+                      }
+                    },
+                    {
+                      "id": "4aa5d1af35975add",
+                      "type": "component",
+                      "componentType": "spacer",
+                      "props": {
+                        "height": 24,
+                        "backgroundColor": "transparent"
+                      }
+                    },
+                    {
+                      "id": "fe73d6d2dbcae404",
+                      "type": "row",
+                      "name": "progress",
+                      "gap": 6,
+                      "mobileStack": false,
+                      "backgroundColor": "transparent",
+                      "columns": [
+                        {
+                          "id": "0a415a7fd8afd14e",
+                          "width": 25,
+                          "verticalAlign": "top",
+                          "backgroundColor": "transparent",
+                          "children": [
+                            {
+                              "id": "447c817bd799b552",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 5,
+                                "backgroundColor": "#b3261e"
+                              }
+                            },
+                            {
+                              "id": "783bd6450aa212ae",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 8,
+                                "backgroundColor": "transparent"
+                              }
+                            },
+                            {
+                              "id": "4ba945ce2ab45f25",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "✓ Roasted",
+                                "fontSize": 12,
+                                "lineHeight": 1.3,
+                                "color": "#16110d",
+                                "fontWeight": "700",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "none",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "0b54bc26da67d9d6",
+                          "width": 25,
+                          "verticalAlign": "top",
+                          "backgroundColor": "transparent",
+                          "children": [
+                            {
+                              "id": "668250026b5585a5",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 5,
+                                "backgroundColor": "#b3261e"
+                              }
+                            },
+                            {
+                              "id": "df2faf98a619fe59",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 8,
+                                "backgroundColor": "transparent"
+                              }
+                            },
+                            {
+                              "id": "733bc3dbc4b1d930",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "✓ Bagged",
+                                "fontSize": 12,
+                                "lineHeight": 1.3,
+                                "color": "#16110d",
+                                "fontWeight": "700",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "none",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "39ab965ecf7500ab",
+                          "width": 25,
+                          "verticalAlign": "top",
+                          "backgroundColor": "transparent",
+                          "children": [
+                            {
+                              "id": "3553c07298c4e2a3",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 5,
+                                "backgroundColor": "#b3261e"
+                              }
+                            },
+                            {
+                              "id": "fffa4ed07ecdced1",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 8,
+                                "backgroundColor": "transparent"
+                              }
+                            },
+                            {
+                              "id": "38a500ba6a145b4b",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "✓ On the road",
+                                "fontSize": 12,
+                                "lineHeight": 1.3,
+                                "color": "#16110d",
+                                "fontWeight": "700",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "none",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "16f5d50d64a2db1c",
+                          "width": 25,
+                          "verticalAlign": "top",
+                          "backgroundColor": "transparent",
+                          "children": [
+                            {
+                              "id": "b6281720da79cc48",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 5,
+                                "backgroundColor": "#e6d8c2"
+                              }
+                            },
+                            {
+                              "id": "cb75e901027a2070",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 8,
+                                "backgroundColor": "transparent"
+                              }
+                            },
+                            {
+                              "id": "d71cfb3ab52caa75",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "At your door",
+                                "fontSize": 12,
+                                "lineHeight": 1.3,
+                                "color": "#5f4d3e",
+                                "fontWeight": "500",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "none",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "5b19ca6f7d9068aa",
+                      "type": "component",
+                      "componentType": "spacer",
+                      "props": {
+                        "height": 22,
+                        "backgroundColor": "transparent"
+                      }
+                    },
+                    {
+                      "id": "060558a01fa466aa",
+                      "type": "row",
+                      "name": "arrival",
+                      "gap": 0,
+                      "mobileStack": false,
+                      "backgroundColor": "transparent",
+                      "columns": [
+                        {
+                          "id": "f44595947d75b80d",
+                          "width": 100,
+                          "padding": {
+                            "top": 24,
+                            "right": 24,
+                            "bottom": 24,
+                            "left": 24
+                          },
+                          "border": {
+                            "width": 0,
+                            "style": "solid",
+                            "color": "#b3261e",
+                            "radius": 20
+                          },
+                          "verticalAlign": "top",
+                          "mobile": {
+                            "padding": {
+                              "top": 20,
+                              "left": 18,
+                              "right": 18,
+                              "bottom": 20
+                            }
+                          },
+                          "backgroundColor": "#b3261e",
+                          "children": [
+                            {
+                              "id": "8c4bea7edde708d1",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "confirmation code",
+                                "fontSize": 11,
+                                "lineHeight": 1.5,
+                                "color": "#f8e7d6",
+                                "fontWeight": "700",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "letterSpacing": 1.4,
+                                "backgroundColor": "transparent",
+                                "textTransform": "uppercase",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            },
+                            {
+                              "id": "cf6276bda28eb6c7",
+                              "type": "component",
+                              "componentType": "spacer",
+                              "props": {
+                                "height": 6,
+                                "backgroundColor": "transparent"
+                              }
+                            },
+                            {
+                              "id": "2b6e83bbf93414fd",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "<span name=\"confirmation_code\" default=\"\" data-merge=\"confirmation_code\" data-merge-default=\"\" contenteditable=\"false\">{{ confirmation_code }}</span>&nbsp;",
+                                "fontSize": 43,
+                                "lineHeight": 1.2,
+                                "color": "#ffffff",
+                                "fontWeight": "400",
+                                "fontFamily": "DM Serif Display",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "capitalize",
+                                "textDecoration": "none",
+                                "align": "center",
+                                "mobile": {
+                                  "fontSize": 29
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b64c900f6869df34",
+                      "type": "component",
+                      "componentType": "spacer",
+                      "props": {
+                        "height": 24,
+                        "backgroundColor": "transparent"
+                      }
+                    },
+                    {
+                      "id": "516a50cac77b51e2",
+                      "type": "component",
+                      "componentType": "button",
+                      "props": {
+                        "text": "Follow the journey →",
+                        "link": "{{ track_url }}",
+                        "backgroundColor": "#d9a441",
+                        "color": "#16110d",
+                        "fontSize": 15,
+                        "fontWeight": "bold",
+                        "fontFamily": "DM Serif Display",
+                        "padding": {
+                          "top": 15,
+                          "right": 28,
+                          "bottom": 15,
+                          "left": 28
+                        },
+                        "borderRadius": 30,
+                        "border": {
+                          "width": 1,
+                          "color": "#d9a441",
+                          "style": "solid"
+                        },
+                        "align": "left",
+                        "mobile": {
+                          "fontSize": 15
+                        }
+                      }
+                    },
+                    {
+                      "id": "190d324d0dbeceac",
+                      "type": "component",
+                      "componentType": "spacer",
+                      "props": {
+                        "height": 22,
+                        "backgroundColor": "transparent"
+                      }
+                    },
+                    {
+                      "id": "281157abdeab8a4c",
+                      "type": "row",
+                      "name": "tip",
+                      "gap": 0,
+                      "mobileStack": false,
+                      "backgroundColor": "transparent",
+                      "columns": [
+                        {
+                          "id": "da80ba4ecfa370c4",
+                          "width": 100,
+                          "padding": {
+                            "top": 16,
+                            "right": 18,
+                            "bottom": 16,
+                            "left": 18
+                          },
+                          "border": {
+                            "width": 0,
+                            "style": "solid",
+                            "color": "#faf0d6",
+                            "radius": 14
+                          },
+                          "verticalAlign": "top",
+                          "backgroundColor": "#faf0d6",
+                          "children": [
+                            {
+                              "id": "f1782b421fadec53",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "<strong style=\"color:#16110d;\">Brew tip:</strong> let the bag breathe for a day after it lands, then brew within the peak window above for the sweetest cup.",
+                                "fontSize": 13,
+                                "lineHeight": 1.55,
+                                "color": "#5f4d3e",
+                                "fontWeight": "normal",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "none",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b1d6f0a93c27e458",
+                      "type": "row",
+                      "name": "premium_perk",
+                      "padding": {
+                        "top": 12,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                      },
+                      "gap": 0,
+                      "mobileStack": false,
+                      "visibility": {
+                        "enabled": true,
+                        "match": "all",
+                        "rules": [
+                          {
+                            "tag": "plan",
+                            "operator": "!=",
+                            "value": "free"
+                          }
+                        ]
+                      },
+                      "backgroundColor": "transparent",
+                      "columns": [
+                        {
+                          "id": "7a3e91c0d5b2f684",
+                          "width": 100,
+                          "padding": {
+                            "top": 16,
+                            "right": 18,
+                            "bottom": 16,
+                            "left": 18
+                          },
+                          "border": {
+                            "width": 0,
+                            "style": "solid",
+                            "color": "#d9a441",
+                            "radius": 14
+                          },
+                          "verticalAlign": "top",
+                          "backgroundColor": "#d9a441",
+                          "children": [
+                            {
+                              "id": "c4f8a2e61b0d9375",
+                              "type": "component",
+                              "componentType": "paragraph",
+                              "props": {
+                                "content": "<strong style=\"color:#16110d;\">Premium perk:</strong> your next bag ships free. Use code HARMATTAN-2 at checkout.",
+                                "fontSize": 13,
+                                "lineHeight": 1.55,
+                                "color": "#16110d",
+                                "fontWeight": "normal",
+                                "fontFamily": "Albert Sans",
+                                "fontStyle": "normal",
+                                "backgroundColor": "transparent",
+                                "textTransform": "none",
+                                "textDecoration": "none",
+                                "align": "left"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3b6d95456c6745e0",
+      "type": "row",
+      "name": "footer",
+      "padding": {
+        "top": 18,
+        "right": 10,
+        "bottom": 34,
+        "left": 10
+      },
+      "gap": 12,
+      "mobileStack": true,
+      "backgroundColor": "transparent",
+      "columns": [
+        {
+          "id": "ec30d4016aca6cca",
+          "width": 100,
+          "verticalAlign": "top",
+          "backgroundColor": "transparent",
+          "children": [
+            {
+              "id": "e1ca4610c1019ab0",
+              "type": "component",
+              "componentType": "paragraph",
+              "props": {
+                "content": "Brew it slow. <span style=\"font-style:italic;color:#b3261e;\">Tell us how it tastes.</span>",
+                "fontSize": 16,
+                "lineHeight": 1.4,
+                "color": "#16110d",
+                "fontWeight": "400",
+                "fontFamily": "DM Serif Display",
+                "fontStyle": "normal",
+                "backgroundColor": "transparent",
+                "textTransform": "none",
+                "textDecoration": "none",
+                "align": "center"
+              }
+            },
+            {
+              "id": "f2d56e6ed5a113fb",
+              "type": "component",
+              "componentType": "spacer",
+              "props": {
+                "height": 8,
+                "backgroundColor": "transparent"
+              }
+            },
+            {
+              "id": "dffed72389f2cbb7",
+              "type": "component",
+              "componentType": "paragraph",
+              "props": {
+                "content": "Harmattan Coffee Co. · Roasted in small batches",
+                "fontSize": 12,
+                "lineHeight": 1.6,
+                "color": "#5f4d3e",
+                "fontWeight": "normal",
+                "fontFamily": "Albert Sans",
+                "fontStyle": "normal",
+                "backgroundColor": "transparent",
+                "textTransform": "none",
+                "textDecoration": "none",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0"
+}

@@ -1,24 +1,16 @@
-# Nuxt dev/build outputs
-.output
-.data
+# Dependencies and build output
+node_modules
 .nuxt
+.output
 .nitro
 .cache
 dist
 
-# Node dependencies
-node_modules
-
-# Logs
-logs
-*.log
-
-# Misc
-.DS_Store
-.fleet
-.idea
-
-# Local env files
+# Environment files (keep the example)
 .env
 .env.*
 !.env.example
+
+# Logs and OS noise
+*.log
+.DS_Store

@@ -1,17 +1,94 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
+import { profile } from "./app/data/profile";
+
+/**
+ * Absolute URL used for canonical links, Open Graph tags, the sitemap and structured data.
+ * Order: NUXT_PUBLIC_SITE_URL → the host's own production URL (Netlify, Vercel) → profile.siteUrl.
+ */
+function resolveSiteUrl(): { url: string; isFallback: boolean } {
+  const env = process.env;
+  const candidate =
+    env.NUXT_PUBLIC_SITE_URL ||
+    (env.NETLIFY && env.URL) ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+    "";
+  const raw = candidate || profile.siteUrl;
+  return { url: /^https?:\/\//i.test(raw) ? raw : `https://${raw}`, isFallback: !candidate };
+}
+const site = resolveSiteUrl();
 
 export default defineNuxtConfig({
-  compatibilityDate: "2024-11-01",
-  devtools: { enabled: true },
+  compatibilityDate: "2026-11-27",
+  devtools: { enabled: false },
+
+  css: ["~/assets/css/main.css"],
+
+  runtimeConfig: {
+    // Where articles are read from at build time (override with NUXT_DEVTO_API).
+    devtoApi: "https://dev.to/api",
+    public: { siteUrl: site.url },
+  },
+
   app: {
     head: {
-      link: [{ rel: "icon", type: "image/x-icon", href: "/logo.jpg" }],
+      charset: "utf-8",
+      viewport: "width=device-width, initial-scale=1",
     },
   },
-  css: ["~/assets/css/main.css"],
+
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // The Maildeno editor (~1 MB) is loaded on demand and is the only chunk above Vite's default 500 kB warning.
+      chunkSizeWarningLimit: 1100,
+    },
   },
-  modules: ["@pinia/nuxt", "@nuxt/image"],
+
+  // <maildeno-editor> is a real custom element, not a Vue component.
+  vue: { compilerOptions: { isCustomElement: (tag: string) => tag.startsWith("maildeno-") } },
+
+  typescript: { strict: true },
+
+  hooks: {
+    // Fires for real builds only — not `nuxt prepare` (postinstall), typecheck or dev.
+    "nitro:build:before"(nitro) {
+      if (!nitro.options.dev && site.isFallback && site.url.includes("example.com")) {
+        console.warn(
+          `\n⚠  No site URL set: canonical links, Open Graph tags, sitemap.xml and robots.txt will point at ${site.url}.\n` +
+            "   Build with NUXT_PUBLIC_SITE_URL=https://your-domain.tld, or set `siteUrl` in app/data/profile.ts.\n",
+        );
+      }
+    },
+
+    // The editor and the renderer (~0.4 MB gzipped together) are loaded on demand, when a visitor nears
+    // the workshop section. Without this, Nuxt would prefetch them — and everything only they need — at
+    // idle for every single visitor, including phones that can never show the editor.
+    "build:manifest"(manifest) {
+      const isLazy = (k: string) => /@maildeno\/|starter-template\.json/.test(k) || /@maildeno\//.test(manifest[k]?.src ?? "");
+      const reach = (roots: string[], stopAtLazy: boolean) => {
+        const seen = new Set<string>();
+        const visit = (k: string) => {
+          if (seen.has(k) || !manifest[k] || (stopAtLazy && isLazy(k))) return;
+          seen.add(k);
+          manifest[k].imports?.forEach(visit);
+        };
+        roots.forEach(visit);
+        return seen;
+      };
+      const keys = Object.keys(manifest);
+      const eager = reach(keys.filter((k) => !isLazy(k) && (manifest[k]?.isEntry || manifest[k]?.isDynamicEntry)), true);
+      for (const k of reach(keys.filter(isLazy), false)) {
+        if (eager.has(k)) continue;
+        manifest[k]!.prefetch = false;
+        manifest[k]!.preload = false;
+      }
+    },
+  },
+
+  // One page, prerendered: a static site that can be hosted anywhere.
+  routeRules: { "/": { prerender: true } },
+  nitro: {
+    compressPublicAssets: true,
+    prerender: { routes: ["/robots.txt", "/sitemap.xml"], crawlLinks: false },
+  },
 });
