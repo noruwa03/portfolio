@@ -23,7 +23,7 @@ export const profile = {
     github: "https://github.com/noruwa03",
     linkedin: "https://www.linkedin.com/in/obaseki-noruwa",
     devto: "https://dev.to/noruwa",
-    x: "https://x.com/obasekinoruwa",
+    x: "https://x.com/noruwaobaseki",
     cal: "https://cal.com/noruwa",
     resume: "/Noruwa_Obaseki_Resume.pdf",
     maildeno: "https://maildeno.com",
