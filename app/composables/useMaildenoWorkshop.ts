@@ -1,6 +1,7 @@
 import type { EditorHandle } from "@maildeno/editor/init";
 import type { ThemeOptions } from "@maildeno/editor";
 import type { Context, MergeTags, Target, Template } from "@maildeno/renderer";
+import { REGISTERED_TAGS } from "~/data/maildeno/mergeTags";
 
 export type WorkshopStatus = "idle" | "loading" | "ready" | "error";
 
@@ -52,7 +53,7 @@ const editorTheme: ThemeOptions = {
  * every committed edit is read back with getJson() and re-rendered locally by the WASM engine.
  * Nothing here talks to a server.
  */
-export function useWorkshop() {
+export function useMaildenoWorkshop() {
   const { theme } = useTheme();
 
   const status = ref<WorkshopStatus>("idle");
@@ -76,7 +77,7 @@ export function useWorkshop() {
   }
 
   async function loadStarter(): Promise<Template> {
-    if (!starter) starter = (await import("~/data/starter-template.json")).default as unknown as Template;
+    if (!starter) starter = (await import("~/data/maildeno/starter-template.json")).default as unknown as Template;
     return starter;
   }
 
@@ -100,8 +101,9 @@ export function useWorkshop() {
     try {
       const [editor, t] = await Promise.all([import("@maildeno/editor/init"), loadStarter(), loadRenderer()]);
 
-      // `first_name` is one of the editor's built-in tags; these are the template's own, so the picker offers them too.
-      editor.registerMergeTags(["order_number", "roast_date", "confirmation_code", "track_url"].map((key) => ({ key })));
+      // The editor already offers nine "Common tags" (first_name, email, order_id, …). These are the rest: the starter
+      // template's own tags plus a few extras, so its picker lists every tag the preview form can fill.
+      editor.registerMergeTags(REGISTERED_TAGS);
 
       // Open the starter the way a real host opens a saved template: by id, through the storage adapter. That is what
       // puts its name in the header — `setJson` swaps the design only and leaves the name alone. The editor shows its

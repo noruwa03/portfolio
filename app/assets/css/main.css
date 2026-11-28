@@ -330,6 +330,9 @@
   .btn:hover svg.nudge-y {
     transform: translateY(3px);
   }
+  .btn:hover svg.nudge-up {
+    transform: translateY(-3px);
+  }
   .btn:hover svg.nudge-xy {
     transform: translate(2px, -2px);
   }
@@ -433,7 +436,7 @@
     min-width: 100%;
     gap: 2.75rem;
     padding-right: 2.75rem;
-    animation: marquee 60s linear infinite;
+    animation: marquee var(--marquee-s, 60s) linear infinite var(--marquee-dir, normal);
   }
   .marquee:hover .marquee-track {
     animation-play-state: paused;

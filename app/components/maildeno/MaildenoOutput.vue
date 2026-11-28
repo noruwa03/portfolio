@@ -2,7 +2,6 @@
 import type { Context, MergeTags, Target, Template } from "@maildeno/renderer";
 import type { Lang } from "~/utils/highlight";
 import { maildeno } from "~/data/maildeno";
-import { workshopData } from "~/data/workshop";
 
 const props = defineProps<{
   template: Template | null;
@@ -21,9 +20,6 @@ const tabs: { id: Tab; label: string; lang?: Lang; file: string }[] = [
 ];
 
 const tab = ref<Tab>("preview");
-const firstName = ref<string>(workshopData.defaultName);
-/** The tag the field fills, written as it appears on the editor canvas. */
-const tagLabel = "{{ first_name }}";
 const plan = ref<"premium" | "free">("premium");
 const device = ref<"desktop" | "mobile">("desktop");
 
@@ -48,16 +44,18 @@ onMounted(() => {
   });
 });
 
-// The template's tags are bare names, so the renderer sorts them by position: `text` for copy, `url` for links.
-// An empty field falls back to "there" rather than leaving "Hi , …" behind.
-const mergeTags = computed<MergeTags>(() => ({
-  text: { ...workshopData.text, first_name: firstName.value.trim() || workshopData.nameFallback },
-  url: { ...workshopData.url },
-}));
+// Every merge tag the visitor can fill. `mergeTags` only changes once they pause typing (see useMergeTags), so the
+// renderer is not called once per keystroke; tabs, the plan switch and edits in the editor still render at once.
+const { values, usedFields, moreGroups, moreCount, mergeTags, pending, flush, reset, isDefault } = useMergeTags(
+  toRef(props, "template"),
+  maildeno.starterTags,
+);
 const context = computed<Context>(() => ({ plan: plan.value }));
 const byteLength = (s: string) => new TextEncoder().encode(s).length;
 
 let seq = 0;
+/** Completed renders, exposed as `data-render-count` so it is easy to see that typing does not render per keystroke. */
+const renders = ref(0);
 async function run() {
   if (!props.ready || !props.template) return;
   const my = ++seq;
@@ -88,6 +86,7 @@ async function run() {
         prodBytes.value = min ? byteLength(min.output) : null;
       } else prodBytes.value = null;
     }
+    renders.value++;
   } catch (err) {
     failure.value = err instanceof Error ? err.message : String(err);
   }
@@ -95,13 +94,14 @@ async function run() {
 
 let debounce: ReturnType<typeof setTimeout> | undefined;
 watch(
-  () => [props.template, props.ready, tab.value, firstName.value, plan.value] as const,
+  () => [props.template, props.ready, tab.value, mergeTags.value, plan.value] as const,
   () => {
     clearTimeout(debounce);
     debounce = setTimeout(run, 60);
   },
   { immediate: true },
 );
+onBeforeUnmount(() => clearTimeout(debounce));
 
 const active = computed(() => tabs.find((t) => t.id === tab.value)!);
 
@@ -127,7 +127,7 @@ function onTabKey(e: KeyboardEvent, i: number) {
 </script>
 
 <template>
-  <div id="workshop-output" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+  <div id="workshop-output" class="grid grid-cols-1 gap-6 lg:grid-cols-12" :data-render-count="renders">
     <!-- Controls -->
     <aside class="card lg:col-span-4" aria-labelledby="wo-title">
       <p class="eyebrow mb-4"><span class="bead" aria-hidden="true"></span> Rendered locally</p>
@@ -139,22 +139,18 @@ function onTabKey(e: KeyboardEvent, i: number) {
         — a Rust engine compiled to WebAssembly.
       </p>
 
-      <div class="mt-6 space-y-5">
-        <div>
-          <label for="wo-name" class="mb-1.5 block font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-muted">
-            <code class="normal-case tracking-normal">{{ tagLabel }}</code>
-          </label>
-          <input
-            id="wo-name"
-            v-model="firstName"
-            type="text"
-            autocomplete="off"
-            spellcheck="false"
-            maxlength="32"
-            placeholder="Type your name"
-            class="w-full rounded-xl border border-control bg-bg px-4 py-3 text-[1rem] text-ink outline-none transition placeholder:text-muted focus:border-coral focus:ring-2 focus:ring-coral/25"
-          />
-        </div>
+      <div class="mt-6 space-y-6">
+        <MergeTagFields
+          :values="values"
+          :used="usedFields"
+          :groups="moreGroups"
+          :more-count="moreCount"
+          :pending="pending"
+          :can-reset="!isDefault"
+          @input="(key, value) => (values[key] = value)"
+          @commit="flush"
+          @reset="reset"
+        />
 
         <fieldset>
           <legend class="mb-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-muted">

@@ -1,24 +1,31 @@
 <script setup lang="ts">
 import { projects, archive } from "~/data/projects";
 
-const flagship = projects.find((p) => p.flagship)!;
+const flagships = projects.filter((p) => p.flagship);
 const others = projects.filter((p) => !p.flagship);
+const isInternal = (href: string) => href.startsWith("#");
 const num = (slug: string) => String(projects.findIndex((p) => p.slug === slug) + 1).padStart(2, "0");
 </script>
 
 <template>
   <section id="work" class="section border-t border-line" aria-labelledby="work-title">
     <div class="wrap">
-      <SectionHead index="03" label="Selected work">
+      <SectionHead index="04" label="Selected work">
         <template #title><span id="work-title">Things I’ve <em class="accent">shipped.</em></span></template>
-        One product I’m building for the long haul, and a few I built for teams, for clients, and to learn.
+        Two products I’m building for the long haul, and a few I built for teams, for clients, and to learn.
       </SectionHead>
 
-      <!-- Flagship -->
-      <article v-reveal class="plaque flagship relative overflow-hidden !p-0">
+      <!-- Flagships: the products I maintain. They alternate sides. -->
+      <article
+        v-for="(flagship, fi) in flagships"
+        :key="flagship.slug"
+        v-reveal
+        class="plaque flagship relative overflow-hidden !p-0"
+        :class="fi ? 'mt-5' : ''"
+      >
         <div class="lattice !opacity-[0.05]" aria-hidden="true"></div>
         <div class="relative grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6" :class="fi % 2 ? 'lg:order-2' : ''">
             <p class="eyebrow">
               <span class="bead" aria-hidden="true"></span>
               <span>{{ num(flagship.slug) }} — {{ flagship.kicker }}</span>
@@ -36,24 +43,24 @@ const num = (slug: string) => String(projects.findIndex((p) => p.slug === slug) 
                 v-for="(l, i) in flagship.links"
                 :key="l.href"
                 :href="l.href"
-                target="_blank"
-                rel="noopener"
+                :target="isInternal(l.href) ? undefined : '_blank'"
+                :rel="isInternal(l.href) ? undefined : 'noopener'"
                 class="btn btn-sm"
                 :class="i === 0 ? 'btn-primary' : 'btn-ghost'"
               >
                 {{ l.label }}
-                <Icon name="arrow-up-right" class="nudge-xy" />
-                <span class="sr-only">(opens in a new tab)</span>
+                <Icon :name="isInternal(l.href) ? 'arrow-down' : 'arrow-up-right'" :class="isInternal(l.href) ? 'nudge-y' : 'nudge-xy'" />
+                <span v-if="!isInternal(l.href)" class="sr-only">(opens in a new tab)</span>
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6" :class="fi % 2 ? 'lg:order-1' : ''">
             <div class="rounded-2xl border border-line bg-bg/70 p-4 sm:p-6">
               <ProjectArt :slug="flagship.slug" />
             </div>
-            <p class="mt-4 text-center font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
-              Design once · render anywhere
+            <p v-if="flagship.tagline" class="mt-4 text-center font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
+              {{ flagship.tagline }}
             </p>
           </div>
         </div>
@@ -78,9 +85,16 @@ const num = (slug: string) => String(projects.findIndex((p) => p.slug === slug) 
             <li v-for="s in p.stack" :key="s" class="chip">{{ s }}</li>
           </ul>
           <div v-if="p.links.length" class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6">
-            <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener" class="link-u inline-flex items-center gap-1.5 text-[0.93rem] font-semibold text-ink">
-              {{ l.label }} <Icon name="arrow-up-right" size="14" />
-              <span class="sr-only">(opens in a new tab)</span>
+            <a
+              v-for="l in p.links"
+              :key="l.href"
+              :href="l.href"
+              :target="isInternal(l.href) ? undefined : '_blank'"
+              :rel="isInternal(l.href) ? undefined : 'noopener'"
+              class="link-u inline-flex items-center gap-1.5 text-[0.93rem] font-semibold text-ink"
+            >
+              {{ l.label }} <Icon :name="isInternal(l.href) ? 'arrow-down' : 'arrow-up-right'" size="14" />
+              <span v-if="!isInternal(l.href)" class="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </article>

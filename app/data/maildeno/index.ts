@@ -1,4 +1,4 @@
-import generated from "./maildeno.generated.json";
+import generated from "./generated.json";
 
 /**
  * Facts read from the installed @maildeno packages by scripts/sync-maildeno-data.mjs
@@ -51,6 +51,8 @@ export const maildeno = generated as unknown as {
   budgets: Budget[];
   espMatrix: EspRow[];
   a11yRules: A11yRule[];
+  /** Merge tags the starter template uses, in reading order. */
+  starterTags: string[];
 };
 
 export const runtimes = ["Node", "Browsers", "Cloudflare Workers", "Vercel Edge", "Deno"] as const;

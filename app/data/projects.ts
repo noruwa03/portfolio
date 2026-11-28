@@ -13,6 +13,8 @@ export interface Project {
   stack: string[];
   links: ProjectLink[];
   flagship?: boolean;
+  /** The line under a flagship's artwork. */
+  tagline?: string;
 }
 
 export const projects: Project[] = [
@@ -23,6 +25,7 @@ export const projects: Project[] = [
     role: "Founder & principal engineer",
     year: "2026 →",
     flagship: true,
+    tagline: "Design once · render anywhere",
     blurb:
       "An embeddable email template editor and a zero-dependency renderer built on a Rust → WebAssembly engine. Design a template once, render it to HTML, MJML or React Email anywhere JavaScript runs, and switch ESPs without rewriting it. Plus official SDKs for Python, PHP and JavaScript, and a documentation site with API references, integration cookbooks and deliverability guidance.",
     stack: ["Vue 3", "TypeScript", "Rust", "WebAssembly", "Antora"],
@@ -30,6 +33,22 @@ export const projects: Project[] = [
       { label: "maildeno.com", href: "https://maildeno.com" },
       { label: "Editor", href: "https://github.com/maildeno/editor" },
       { label: "Renderer", href: "https://github.com/maildeno/renderer-js" },
+    ],
+  },
+  {
+    slug: "buildcanvas",
+    name: "BuildCanvas",
+    kicker: "Embeddable plan and 3D editor",
+    role: "Creator & maintainer",
+    year: "2026 →",
+    flagship: true,
+    tagline: "One scene · plan, 3D, .glb",
+    blurb:
+      "An open-source editor you embed in your own app. People drag components onto a plan and watch them stand up in a live 3D view of the same scene: multi-storey buildings with roofs, electrics, plumbing, pools and gardens, mechanical parts, and oil and gas well sites. It ships as a Vue component, a web component for any framework, and a headless entry that turns a scene into a 3D model on a server. A visitor’s changes are kept in their browser for 30 days.",
+    stack: ["Vue 3", "TypeScript", "Three.js", "Web Components", "Tailwind CSS"],
+    links: [
+      { label: "Try it live", href: "#buildcanvas" },
+      { label: "npm", href: "https://www.npmjs.com/package/@buildcanvas/editor" },
     ],
   },
   {

@@ -53,7 +53,7 @@ const shown = computed(() => (articles.value ?? []).slice(0, 3));
 <template>
   <section id="writing" class="section border-t border-line bg-bg2/50" aria-labelledby="writing-title">
     <div class="wrap">
-      <SectionHead index="06" label="Writing">
+      <SectionHead index="07" label="Writing">
         <template #title><span id="writing-title">Notes from the <em class="accent">workbench.</em></span></template>
         Developer-facing articles and SDK documentation, written for the person who has to integrate the thing.
       </SectionHead>

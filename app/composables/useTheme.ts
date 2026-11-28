@@ -24,6 +24,11 @@ export function useTheme() {
     apply(theme.value === "dark" ? "light" : "dark", true);
   }
 
+  /** Set a theme from somewhere other than the toggle, such as the BuildCanvas editor's own theme menu. */
+  function set(next: Theme) {
+    if (next !== theme.value) apply(next, true);
+  }
+
   /** Call once on the client, after mount. */
   function init() {
     theme.value = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -39,5 +44,5 @@ export function useTheme() {
     });
   }
 
-  return { theme, toggle, init };
+  return { theme, toggle, set, init };
 }

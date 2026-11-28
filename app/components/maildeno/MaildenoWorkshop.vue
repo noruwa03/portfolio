@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { maildeno } from "~/data/maildeno";
 
-const workshop = useWorkshop();
+const workshop = useMaildenoWorkshop();
 const { status, error, template, rendererReady } = workshop;
 
 const stageEl = ref<HTMLElement | null>(null);
@@ -50,7 +50,7 @@ const statusText = computed(() => {
 
 const tries = [
   "Drag a block onto the canvas, or edit any text.",
-  "Type your own name into the box under the editor.",
+  "Fill in the merge tags under the editor: your name, an order number, a confirmation code, the links.",
   "Flip Premium → Free and watch a whole row disappear.",
   "Open the HTML, MJML and React Email tabs.",
 ];
@@ -59,7 +59,7 @@ const tries = [
 <template>
   <section id="workshop" class="section" aria-labelledby="workshop-title">
     <div class="wrap">
-      <SectionHead index="01" label="The workshop">
+      <SectionHead index="01" label="Maildeno · email">
         <template #title><span id="workshop-title">Don’t take my word for it. <em class="accent">Build an email.</em></span></template>
         That’s the real {{ maildeno.packages.editor.name }} below — the same package you’d
         <code class="rounded bg-surface2 px-1.5 py-0.5 text-[0.85em] text-ink">npm install</code> — wired to the real renderer.
@@ -137,7 +137,7 @@ const tries = [
       </div>
 
       <div ref="outputEl" class="mt-12 lg:mt-14">
-        <WorkshopOutput
+        <MaildenoOutput
           :template="template"
           :ready="rendererReady && !!template"
           :render="workshop.render"

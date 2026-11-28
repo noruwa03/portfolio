@@ -2,7 +2,7 @@
 import { profile } from "~/data/profile";
 
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, "");
-const title = `${profile.name} — ${profile.role} & founder of Maildeno`;
+const title = `${profile.name} — ${profile.role}`;
 const ogImage = `${siteUrl}/images/og.jpg`;
 
 const person = {
@@ -16,7 +16,7 @@ const person = {
   email: `mailto:${profile.email}`,
   worksFor: { "@type": "Organization", name: "Maildeno", url: profile.links.maildeno },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Benin" },
-  knowsAbout: ["Email infrastructure", "Developer tooling", "Rust", "WebAssembly", "Vue.js", "TypeScript"],
+  knowsAbout: ["Email infrastructure", "Developer tooling", "Rust", "WebAssembly", "Vue.js", "TypeScript", "Three.js", "Web components"],
   sameAs: [profile.links.github, profile.links.linkedin, profile.links.x, profile.links.devto],
 };
 

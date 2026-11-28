@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+  The social-share card (public/images/og.jpg, 1200 × 630).
+
+  To change it: edit the text below, open this file in Chrome with the window set to exactly 1200 × 630 (DevTools →
+  device toolbar → Responsive), take a screenshot of the page and save it as public/images/og.jpg.
+  Fonts load from node_modules, so run `npm install` first. The portrait is public/images/noruwa.webp.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Social card</title>
+    <style>
+      @font-face { font-family: "Fraunces Variable"; font-style: normal; font-weight: 100 900; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2-variations"); }
+      @font-face { font-family: "Fraunces Variable"; font-style: italic; font-weight: 100 900; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2") format("woff2-variations"); }
+      @font-face { font-family: "Instrument Sans Variable"; font-style: normal; font-weight: 400 700; src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2-variations"); }
+      @font-face { font-family: "JetBrains Mono Variable"; font-style: normal; font-weight: 100 800; src: url("../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations"); }
+
+      :root {
+        --bg: #f6efe4;
+        --surface: #fbf7f0;
+        --ink: #1b140f;
+        --ink-2: #4a3b30;
+        --muted: #6b5b4e;
+        --line: rgba(27, 20, 15, 0.14);
+        --coral: #c3342a;
+        --coral-hi: #ff8a74;
+        --coral-lo: #8e1f18;
+        --coral-ink: #a62a21;
+        --brass: #b4862e;
+        --brass-hi: #e3b65a;
+        --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z'/%3E%3Cpath d='M28 11L45 28L28 45L11 28Z' stroke-width='.7'/%3E%3C/g%3E%3Cg fill='black'%3E%3Ccircle cx='28' cy='28' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='2.2'/%3E%3Ccircle cx='56' cy='0' r='2.2'/%3E%3Ccircle cx='0' cy='56' r='2.2'/%3E%3Ccircle cx='56' cy='56' r='2.2'/%3E%3Ccircle cx='28' cy='0' r='1.3'/%3E%3Ccircle cx='28' cy='56' r='1.3'/%3E%3Ccircle cx='0' cy='28' r='1.3'/%3E%3Ccircle cx='56' cy='28' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
+      body { position: relative; font-family: "Instrument Sans Variable", system-ui, sans-serif; color: var(--ink); }
+
+      .lattice {
+        position: absolute; inset: 0;
+        background: rgba(27, 20, 15, 0.075);
+        -webkit-mask-image: var(--lattice); mask-image: var(--lattice);
+        -webkit-mask-size: 56px 56px; mask-size: 56px 56px;
+      }
+      .fade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 30% 45%, var(--bg) 25%, transparent 100%); opacity: 0.85; }
+
+      .bead {
+        display: inline-block; flex: none; border-radius: 999px;
+        background:
+          radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.85) 0 9%, transparent 11%),
+          radial-gradient(circle at 38% 34%, var(--coral-hi), var(--coral) 52%, var(--coral-lo) 100%);
+        box-shadow: 0 1px 1px rgb(0 0 0 / 0.25), inset 0 -1px 2px rgb(0 0 0 / 0.25);
+      }
+      .bead.brass {
+        background:
+          radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.9) 0 9%, transparent 11%),
+          radial-gradient(circle at 38% 34%, var(--brass-hi), var(--brass) 55%, #7a5710 100%);
+      }
+
+      .copy { position: absolute; left: 72px; top: 0; width: 650px; height: 630px; }
+      .eyebrow {
+        position: absolute; top: 64px; left: 0; display: flex; align-items: center; gap: 14px;
+        font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 15.5px; font-weight: 500;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+      }
+      .eyebrow .bead { width: 13px; height: 13px; }
+      h1 {
+        position: absolute; top: 108px; left: -2px; width: 700px;
+        font-family: "Fraunces Variable", ui-serif, Georgia, serif; font-weight: 480; font-size: 86px;
+        letter-spacing: -0.04em; line-height: 0.94; word-spacing: 0.06em;
+        font-variation-settings: "opsz" 144;
+      }
+      h1 em { font-style: italic; font-weight: 440; color: var(--coral-ink); }
+      .sub {
+        position: absolute; top: 330px; left: 0; width: 640px;
+        font-size: 26px; line-height: 1.42; color: var(--ink-2);
+      }
+      .sub b { font-weight: 650; color: var(--ink); }
+      .chips { position: absolute; left: 0; top: 527px; display: flex; gap: 12px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px 0 16px;
+        font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 15.5px; font-weight: 500; color: var(--ink);
+        background: rgb(251 247 240 / 0.8); border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
+      }
+      .chip .bead { width: 11px; height: 11px; }
+
+      /* Portrait in a brass arch, strung with a row of coral beads. */
+      .arch { position: absolute; left: 767px; top: 82px; width: 380px; height: 520px; }
+      .plaque {
+        position: absolute; left: 15px; top: 36px; width: 350px; height: 456px; padding: 10px;
+        background: var(--surface); border: 1px solid color-mix(in oklab, var(--brass) 70%, transparent);
+        border-radius: 175px 175px 12px 12px;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 28px 50px -26px rgba(60, 35, 15, 0.5);
+      }
+      .plaque img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 12%; border-radius: 165px 165px 4px 4px; }
+      .beads span { position: absolute; }
+    </style>
+  </head>
+  <body>
+    <div class="lattice"></div>
+    <div class="fade"></div>
+
+    <div class="copy">
+      <p class="eyebrow"><span class="bead"></span>Noruwa Obaseki · Software developer &amp; product engineer</p>
+      <h1>I build the tools other developers <em>build on.</em></h1>
+      <p class="sub">
+        Maker of <b>Maildeno</b>, an email editor with a Rust&nbsp;→&nbsp;WebAssembly renderer, and <b>BuildCanvas</b>, a plan and 3D
+        editor. Try both live.
+      </p>
+      <div class="chips">
+        <span class="chip"><span class="bead brass"></span>@maildeno/editor</span>
+        <span class="chip"><span class="bead"></span>@maildeno/renderer</span>
+        <span class="chip"><span class="bead brass"></span>@buildcanvas/editor</span>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="beads" id="beads"></div>
+      <div class="plaque"><img src="../public/images/noruwa.webp" alt="" /></div>
+    </div>
+
+    <script>
+      // 21 beads laid along the arch, bigger at the crown (the same shape as the one in the page's hero).
+      const N = 21, box = document.getElementById("beads");
+      const cx = 190, cy = 212, r = 188;
+      for (let i = 0; i < N; i++) {
+        const t = Math.PI * (i / (N - 1));
+        const s = 7 + 5 * Math.sin(t);
+        const el = document.createElement("span");
+        el.className = "bead";
+        el.style.cssText = `left:${(cx - r * Math.cos(t) - s / 2).toFixed(2)}px;top:${(cy - r * Math.sin(t) - s / 2).toFixed(2)}px;width:${s.toFixed(2)}px;height:${s.toFixed(2)}px`;
+        box.appendChild(el);
+      }
+    </script>
+  </body>
+</html>

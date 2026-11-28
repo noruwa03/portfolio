@@ -9,7 +9,7 @@ import { profile } from "~/data/profile";
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-4">
           <div class="lg:sticky lg:top-28">
-            <SectionHead index="04" label="Experience">
+            <SectionHead index="05" label="Experience">
               <template #title><span id="exp-title">Where I’ve <em class="accent">built.</em></span></template>
               Since 2021 I’ve worked remotely with teams in Nigeria, the US and Tanzania — and since 2026, on my own.
             </SectionHead>

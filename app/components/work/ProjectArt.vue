@@ -34,6 +34,33 @@ const line = pts.map((p) => `${p.x},${p.y}`).join(" ");
       </g>
     </g>
 
+    <!-- BuildCanvas: a plan → one scene document → plan, 3D and .glb -->
+    <g v-else-if="slug === 'buildcanvas'">
+      <rect x="18" y="26" width="132" height="168" rx="10" class="f-surface s-line" />
+      <rect x="34" y="42" width="100" height="136" rx="2" class="wall" />
+      <path d="M34 98H94M94 98V178M94 130H134" class="wall" />
+      <path d="M62 98a16 16 0 0 1 16 16" class="s-dash" />
+      <rect x="42" y="50" width="30" height="38" rx="3" class="f-soft" />
+      <circle cx="114" cy="68" r="11" class="f-faint" />
+      <rect x="104" y="144" width="24" height="26" rx="3" class="f-soft" />
+      <rect x="42" y="142" width="40" height="26" rx="3" class="f-faint" />
+
+      <path d="M150 110H214" class="flow" />
+      <path d="M266 110C284 110 284 53 300 53M266 110H300M266 110C284 110 284 167 300 167" class="flow" />
+
+      <g transform="translate(240 110)">
+        <rect x="-26" y="-19" width="52" height="38" rx="10" class="f-surface s-brass" />
+        <circle r="3.4" cx="-10" class="f-coral" />
+        <circle r="3.4" cx="0" class="f-brass" />
+        <circle r="3.4" cx="10" class="f-soft" />
+      </g>
+
+      <g v-for="(o, i) in ['PLAN', '3D', 'GLB']" :key="o">
+        <rect x="300" :y="36 + i * 57" width="82" height="34" rx="8" class="f-surface s-line" />
+        <text x="341" :y="57.5 + i * 57" text-anchor="middle" class="mono">{{ o }}</text>
+      </g>
+    </g>
+
     <!-- IntelliToggle: three feature flags -->
     <g v-else-if="slug === 'intellitoggle'">
       <g v-for="(r, i) in [{ w: 124, on: true }, { w: 92, on: false }, { w: 108, on: true }]" :key="i">
@@ -128,6 +155,13 @@ const line = pts.map((p) => `${p.x},${p.y}`).join(" ");
   font-weight: 500;
   letter-spacing: 0.04em;
   fill: var(--ink-2);
+}
+.wall {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 .grid-line {
   stroke: var(--line);

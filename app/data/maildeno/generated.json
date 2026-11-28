@@ -530,5 +530,12 @@
       "level": null,
       "info": "With preview active, this tag's value is empty — meaning some recipients will see nothing where this content should appear. Set a preview value or add a pipe-default to the tag."
     }
+  ],
+  "starterTags": [
+    "order_number",
+    "first_name",
+    "roast_date",
+    "confirmation_code",
+    "track_url"
   ]
 }

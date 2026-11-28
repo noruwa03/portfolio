@@ -2,7 +2,8 @@
 /**
  * Reads facts straight out of the installed @maildeno packages so the portfolio never drifts from the
  * real thing: versions, on-disk bundle sizes + CI budgets, the ESP operator-support matrix and the
- * accessibility rule catalogue. Output: app/data/maildeno.generated.json
+ * accessibility rule catalogue, plus the merge tags the starter template uses (read from the template file).
+ * Output: app/data/maildeno/generated.json
  *
  * Runs automatically before `dev`, `build` and `generate`. It never fails the build: if a bundle's
  * internals change shape, the previously generated file is kept.
@@ -12,7 +13,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "app/data/maildeno.generated.json");
+const out = join(root, "app/data/maildeno/generated.json");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const previous = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : null;
 
@@ -69,6 +70,10 @@ try {
     if (rules.length >= 10) a11yRules = rules;
   }
 
+  // 3) The merge tags the starter template uses, in reading order (so the preview form is laid out before the editor loads)
+  const starterText = readFileSync(join(root, "app/data/maildeno/starter-template.json"), "utf8");
+  const starterTags = [...new Set([...starterText.matchAll(/\{\{\s*([A-Za-z_][\w.-]*)\s*\}\}/g)].map((m) => m[1]))];
+
   const data = {
     packages: {
       editor: { name: editorPkg.name, version: editorPkg.version, license: editorPkg.license, dependencies: Object.keys(editorPkg.dependencies ?? {}).length },
@@ -77,6 +82,7 @@ try {
     budgets,
     espMatrix,
     a11yRules,
+    starterTags,
   };
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(data, null, 2) + "\n");

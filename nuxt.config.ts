@@ -23,6 +23,11 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
+  // Components live in feature folders (layout/, ui/, hero/, maildeno/, buildcanvas/, …). The folder is for people:
+  // with `pathPrefix: false` a component is still used by its file name (<SiteNav />, not <LayoutSiteNav />), so
+  // every component name must be unique across folders.
+  components: [{ path: "~/components", pathPrefix: false }],
+
   runtimeConfig: {
     // Where articles are read from at build time (override with NUXT_DEVTO_API).
     devtoApi: "https://dev.to/api",
@@ -39,13 +44,14 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     build: {
-      // The Maildeno editor (~1 MB) is loaded on demand and is the only chunk above Vite's default 500 kB warning.
-      chunkSizeWarningLimit: 1100,
+      // The two editors (Maildeno ~1.1 MB, BuildCanvas ~0.4 MB, and Three.js ~1.3 MB, uncompressed) load on demand and are the
+      // only chunks above Vite's default 500 kB warning.
+      chunkSizeWarningLimit: 1300,
     },
   },
 
-  // <maildeno-editor> is a real custom element, not a Vue component.
-  vue: { compilerOptions: { isCustomElement: (tag: string) => tag.startsWith("maildeno-") } },
+  // <maildeno-editor> and <build-canvas> are real custom elements, not Vue components.
+  vue: { compilerOptions: { isCustomElement: (tag: string) => tag.startsWith("maildeno-") || tag === "build-canvas" } },
 
   typescript: { strict: true },
 
@@ -60,11 +66,12 @@ export default defineNuxtConfig({
       }
     },
 
-    // The editor and the renderer (~0.4 MB gzipped together) are loaded on demand, when a visitor nears
-    // the workshop section. Without this, Nuxt would prefetch them — and everything only they need — at
-    // idle for every single visitor, including phones that can never show the editor.
+    // The Maildeno editor and renderer, and the BuildCanvas editor with Three.js (about 0.9 MB gzipped together), are loaded
+    // on demand, when a visitor nears their section. Without this, Nuxt would prefetch them — and everything only they
+    // need — at idle for every single visitor, including phones that can never show an editor.
     "build:manifest"(manifest) {
-      const isLazy = (k: string) => /@maildeno\/|starter-template\.json/.test(k) || /@maildeno\//.test(manifest[k]?.src ?? "");
+      const LAZY = /@maildeno\/|@buildcanvas\/|starter-template\.json/;
+      const isLazy = (k: string) => LAZY.test(k) || LAZY.test(manifest[k]?.src ?? "");
       const reach = (roots: string[], stopAtLazy: boolean) => {
         const seen = new Set<string>();
         const visit = (k: string) => {

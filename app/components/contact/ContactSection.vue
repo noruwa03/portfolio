@@ -38,7 +38,7 @@ const socials = [
     </div>
 
     <div class="wrap relative">
-      <SectionHead index="07" label="Contact">
+      <SectionHead index="08" label="Contact">
         <template #title>
           <span id="contact-title">Let’s build something <em class="accent">others can build on.</em></span>
         </template>

@@ -42,7 +42,11 @@ function onKey(e: KeyboardEvent) {
   }
   if (e.key !== "Tab" || !dialog.value) return;
   // Keep Tab / Shift+Tab cycling inside the dialog.
-  const stops = [...dialog.value.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")];
+  const stops = [
+    ...dialog.value.querySelectorAll<HTMLElement>(
+      "a[href], button:not([disabled])",
+    ),
+  ];
   const first = stops[0];
   const last = stops[stops.length - 1];
   if (!first || !last) return;
@@ -65,12 +69,31 @@ onBeforeUnmount(() => {
 <template>
   <header
     class="fixed inset-x-0 top-0 z-110 transition-[background-color,border-color,backdrop-filter] duration-300"
-    :class="scrolled ? 'border-b border-line bg-bg/80 backdrop-blur-lg' : 'border-b border-transparent'"
+    :class="
+      scrolled
+        ? 'border-b border-line bg-bg/80 backdrop-blur-lg'
+        : 'border-b border-transparent'
+    "
   >
-    <div class="wrap flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
-      <a href="#top" class="group flex items-center gap-3" aria-label="Noruwa Obaseki — back to top">
-        <img src="/favicon.svg" alt="" width="32" height="32" class="size-8 transition-transform duration-500 group-hover:rotate-[20deg]" />
-        <span class="font-display text-[1.15rem] font-medium tracking-tight text-ink">{{ profile.name }}</span>
+    <div
+      class="wrap flex h-16 items-center justify-between gap-6 md:h-18"
+    >
+      <a
+        href="#top"
+        class="group flex items-center gap-3"
+        aria-label="Noruwa Obaseki — back to top"
+      >
+        <img
+          src="/favicon.svg"
+          alt=""
+          width="32"
+          height="32"
+          class="size-8 transition-transform duration-500 group-hover:rotate-20"
+        />
+        <span
+          class="font-display text-[1.15rem] font-medium tracking-tight text-ink"
+          >{{ profile.name.split(" ")[0] }}</span
+        >
       </a>
 
       <nav aria-label="Primary" class="hidden lg:block">
@@ -79,7 +102,7 @@ onBeforeUnmount(() => {
             <a
               :href="`#${l.id}`"
               class="relative rounded-full px-3.5 py-2 text-[0.92rem] font-medium text-ink2 transition-colors hover:text-ink"
-              :class="active === l.id ? '!text-ink' : ''"
+              :class="active === l.id ? 'text-ink!' : ''"
               :aria-current="active === l.id ? 'true' : undefined"
             >
               {{ l.label }}
@@ -94,7 +117,12 @@ onBeforeUnmount(() => {
 
       <div class="flex items-center gap-2.5">
         <ThemeToggle />
-        <a :href="profile.links.cal" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden md:inline-flex">
+        <a
+          :href="profile.links.cal"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary btn-sm hidden md:inline-flex"
+        >
           Book a call
           <Icon name="arrow-up-right" class="nudge-xy" />
         </a>
@@ -124,9 +152,11 @@ onBeforeUnmount(() => {
         aria-label="Menu"
         class="fixed inset-0 z-120 flex flex-col bg-bg"
       >
-        <div class="lattice !opacity-[0.05]" aria-hidden="true"></div>
+        <div class="lattice opacity-[0.05]!" aria-hidden="true"></div>
         <div class="wrap relative flex h-16 items-center justify-between">
-          <span class="font-display text-[1.15rem] font-medium text-ink">{{ profile.name }}</span>
+          <span class="font-display text-[1.15rem] font-medium text-ink">{{
+            profile.name
+          }}</span>
           <button
             ref="closeBtn"
             type="button"
@@ -137,21 +167,35 @@ onBeforeUnmount(() => {
             <Icon name="close" size="20" />
           </button>
         </div>
-        <nav aria-label="Mobile" class="wrap relative mt-6 flex-1 overflow-y-auto">
+        <nav
+          aria-label="Mobile"
+          class="wrap relative mt-6 flex-1 overflow-y-auto"
+        >
           <ul class="flex flex-col">
-            <li v-for="(l, i) in links" :key="l.id" class="border-b border-line">
+            <li
+              v-for="(l, i) in links"
+              :key="l.id"
+              class="border-b border-line"
+            >
               <a
                 :href="`#${l.id}`"
                 class="flex items-baseline justify-between py-4 font-display text-[2.1rem] font-medium tracking-tight text-ink"
                 @click="open = false"
               >
                 <span>{{ l.label }}</span>
-                <span class="font-mono text-xs tracking-[0.14em] text-muted">0{{ i + 1 }}</span>
+                <span class="font-mono text-xs tracking-[0.14em] text-muted"
+                  >0{{ i + 1 }}</span
+                >
               </a>
             </li>
           </ul>
           <div class="mt-8 flex flex-wrap gap-3 pb-10">
-            <a :href="profile.links.cal" target="_blank" rel="noopener" class="btn btn-primary">
+            <a
+              :href="profile.links.cal"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+            >
               Book a call <Icon name="arrow-up-right" />
             </a>
             <a :href="profile.links.resume" class="btn btn-ghost" download>
@@ -167,7 +211,9 @@ onBeforeUnmount(() => {
 <style scoped>
 .menu-enter-active,
 .menu-leave-active {
-  transition: opacity 0.3s ease, clip-path 0.5s var(--ease);
+  transition:
+    opacity 0.3s ease,
+    clip-path 0.5s var(--ease);
 }
 .menu-enter-from,
 .menu-leave-to {

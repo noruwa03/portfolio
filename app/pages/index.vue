@@ -1,8 +1,8 @@
 <template>
   <div>
     <HeroSection />
-    <DialectBand />
-    <WorkshopSection />
+    <MaildenoWorkshop />
+    <BuildCanvasWorkshop />
     <EngineeringSection />
     <WorkSection />
     <ExperienceSection />

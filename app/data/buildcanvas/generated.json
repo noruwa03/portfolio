@@ -1,0 +1,316 @@
+{
+  "package": {
+    "name": "@buildcanvas/editor",
+    "version": "0.1.1",
+    "license": "MIT",
+    "dependencies": 0,
+    "peerDependencies": [
+      "three",
+      "vue"
+    ]
+  },
+  "totals": {
+    "packs": 8,
+    "components": 125,
+    "templates": 15,
+    "starters": 13
+  },
+  "packs": [
+    {
+      "id": "arch",
+      "label": "Architecture",
+      "components": 25,
+      "templates": 4
+    },
+    {
+      "id": "struct",
+      "label": "Structural",
+      "components": 4,
+      "templates": 2
+    },
+    {
+      "id": "mech",
+      "label": "Mechanical",
+      "components": 8,
+      "templates": 2
+    },
+    {
+      "id": "elec",
+      "label": "Electrical",
+      "components": 20,
+      "templates": 0
+    },
+    {
+      "id": "plumb",
+      "label": "Plumbing and water",
+      "components": 14,
+      "templates": 1
+    },
+    {
+      "id": "leisure",
+      "label": "Pool and gym",
+      "components": 13,
+      "templates": 1
+    },
+    {
+      "id": "land",
+      "label": "Landscape and yard",
+      "components": 21,
+      "templates": 1
+    },
+    {
+      "id": "oil",
+      "label": "Oil and gas",
+      "components": 20,
+      "templates": 4
+    }
+  ],
+  "starters": [
+    {
+      "id": "benin-modern-house",
+      "label": "Benin modern house",
+      "group": "Architecture"
+    },
+    {
+      "id": "studio",
+      "label": "Studio flat",
+      "group": "Architecture"
+    },
+    {
+      "id": "house",
+      "label": "Two-storey house",
+      "group": "Architecture"
+    },
+    {
+      "id": "garden",
+      "label": "Garden and pool",
+      "group": "Landscape"
+    },
+    {
+      "id": "gym",
+      "label": "Gym room",
+      "group": "Pool and gym"
+    },
+    {
+      "id": "shed",
+      "label": "Steel shed",
+      "group": "Structural"
+    },
+    {
+      "id": "pump",
+      "label": "Pump set",
+      "group": "Mechanical"
+    },
+    {
+      "id": "gears",
+      "label": "Gear pair",
+      "group": "Mechanical"
+    },
+    {
+      "id": "shaft",
+      "label": "Shaft on bearings",
+      "group": "Mechanical"
+    },
+    {
+      "id": "drilling",
+      "label": "Drilling site",
+      "group": "Oil and gas"
+    },
+    {
+      "id": "producing",
+      "label": "Producing well",
+      "group": "Oil and gas"
+    },
+    {
+      "id": "pad",
+      "label": "Multi-well pad",
+      "group": "Oil and gas"
+    },
+    {
+      "id": "kick",
+      "label": "Kick at the BOP",
+      "group": "Oil and gas"
+    }
+  ],
+  "componentLabels": [
+    "Wall",
+    "Door",
+    "Window",
+    "Floor slab",
+    "Stairs",
+    "Gable roof",
+    "Hip roof",
+    "Pyramid roof",
+    "Shed roof",
+    "Flat roof",
+    "Gambrel (barn) roof",
+    "Mansard roof",
+    "Barrel (curved) roof",
+    "Dome roof",
+    "Flat ceiling",
+    "Tray (POP) ceiling",
+    "Coffered ceiling",
+    "Suspended tile ceiling",
+    "Exposed beam ceiling",
+    "Vaulted (arched) ceiling",
+    "Pitched (cathedral) ceiling",
+    "Bed",
+    "Table",
+    "Chair",
+    "Sofa",
+    "Column",
+    "Beam",
+    "Pad footing",
+    "Roof truss",
+    "Base plate",
+    "Electric motor",
+    "Centrifugal pump",
+    "Gate valve",
+    "Pipe run",
+    "Shaft",
+    "Pillow block bearing",
+    "Spur gear",
+    "Ceiling light",
+    "Downlights (spots)",
+    "Pendant light",
+    "Chandelier",
+    "Wall light",
+    "Floor lamp",
+    "Table lamp",
+    "Ceiling fan",
+    "AC outdoor unit",
+    "Split AC (indoor unit)",
+    "TV on a unit",
+    "TV (wall mounted)",
+    "Socket outlet",
+    "Light switch",
+    "Distribution board",
+    "CCTV camera",
+    "Cable / conduit run",
+    "Generator set",
+    "Solar panel array",
+    "Utility pole",
+    "Toilet (WC)",
+    "Wash basin",
+    "Shower",
+    "Bathtub",
+    "Kitchen sink unit",
+    "Washing machine",
+    "Water heater (geyser)",
+    "Water tank",
+    "Overhead tank on stand",
+    "Borehole",
+    "Outdoor tap",
+    "Pipe run",
+    "Septic tank / soakaway",
+    "Manhole",
+    "Swimming pool",
+    "Sun lounger",
+    "Parasol",
+    "Treadmill",
+    "Exercise bike",
+    "Cross trainer",
+    "Bench press",
+    "Power rack",
+    "Dumbbell rack",
+    "Rowing machine",
+    "Multi-gym station",
+    "Punching bag",
+    "Exercise mat",
+    "Lawn / grass",
+    "Paving / driveway",
+    "Garden bed",
+    "Pond / water feature",
+    "Footpath",
+    "Fence",
+    "Hedge",
+    "Gate",
+    "Tree",
+    "Pine / conifer",
+    "Palm tree",
+    "Shrub / bush",
+    "Potted plant",
+    "Planter box",
+    "Garden bench",
+    "Patio table set",
+    "BBQ grill",
+    "Garden / street light",
+    "Pergola / gazebo",
+    "Fountain",
+    "Car",
+    "Well (wellbore)",
+    "Rock layers (strata)",
+    "Christmas tree",
+    "BOP stack",
+    "Choke manifold",
+    "Accumulator unit",
+    "Drilling rig",
+    "Pipe rack",
+    "Site cabin",
+    "Power generator",
+    "Pumpjack",
+    "Storage tank",
+    "Separator",
+    "Flare",
+    "Mud tank (pit)",
+    "Shale shaker",
+    "Mud pump",
+    "Mud gas separator",
+    "Well pad (lease)",
+    "Flowline / pipe"
+  ],
+  "house": {
+    "id": "benin-modern-house",
+    "entities": 404,
+    "levels": 3,
+    "bytes": 79744,
+    "gzip": 9765
+  },
+  "entries": [
+    {
+      "id": "component",
+      "specifier": "@buildcanvas/editor",
+      "file": "index.js",
+      "peers": [
+        "vue",
+        "three"
+      ],
+      "files": 3,
+      "bytes": 866402,
+      "gzip": 226506
+    },
+    {
+      "id": "element",
+      "specifier": "@buildcanvas/editor/element",
+      "file": "element.js",
+      "peers": [
+        "vue",
+        "three"
+      ],
+      "files": 3,
+      "bytes": 866911,
+      "gzip": 226645
+    },
+    {
+      "id": "standalone",
+      "specifier": "@buildcanvas/editor/standalone",
+      "file": "standalone.js",
+      "peers": [],
+      "files": 1,
+      "bytes": 1945038,
+      "gzip": 477180
+    },
+    {
+      "id": "headless",
+      "specifier": "@buildcanvas/editor/headless",
+      "file": "headless.js",
+      "peers": [
+        "vue",
+        "three"
+      ],
+      "files": 2,
+      "bytes": 506499,
+      "gzip": 131227
+    }
+  ]
+}

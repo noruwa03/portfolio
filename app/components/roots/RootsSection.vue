@@ -9,7 +9,7 @@ import { roots } from "~/data/roots";
     </div>
 
     <div class="wrap relative">
-      <SectionHead index="05" label="Roots">
+      <SectionHead index="06" label="Roots">
         <template #title><span id="roots-title">Brass, beads <em class="accent">&amp; bytes.</em></span></template>
         {{ roots.lede }}
       </SectionHead>
