@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Analytics } from "@vercel/analytics/nuxt";
 import { profile } from "~/data/profile";
 
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, "");
@@ -76,5 +77,6 @@ onBeforeUnmount(() => stopSpy?.());
       <NuxtPage />
     </main>
     <SiteFooter />
+    <Analytics />
   </div>
 </template>
